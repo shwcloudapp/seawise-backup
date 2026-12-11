@@ -84,7 +84,7 @@ spec:
   replicaCount: 1
   image:
     repository: quay.io/marcellshwcloud/seawise-backup-dashboard
-    tag: v1.7.1-ubi
+    tag: v1.8.0-ubi
   app:
     veleroNamespace: openshift-adp        # where OADP/Velero is installed
   persistence:
@@ -129,7 +129,7 @@ Prefer Helm (no Operator)? Follow the steps below.
 cat > openshift-values.yaml <<'YAML'
 image:
   repository: shwcloud/seawise-backup
-  tag: "v1.7.1"
+  tag: "v1.8.0"
   pullPolicy: IfNotPresent
 
 app:
@@ -191,7 +191,7 @@ nano openshift-values.yaml
 
 ```bash
 # Set the version
-export CHART_VERSION=1.7.1
+export CHART_VERSION=1.8.0
 
 helm install seawise-dashboard \
   https://github.com/shwcloudapp/seawise-backup/releases/download/v${CHART_VERSION}/seawise-dashboard-${CHART_VERSION}.tgz \
@@ -409,7 +409,7 @@ oc describe pod -n seawise-app -l app.kubernetes.io/name=seawise-dashboard | gre
 oc get scc
 ```
 
-**Solution:** The Helm chart v1.7.1+ is already configured correctly for OpenShift. Just make sure you're NOT specifying `runAsUser` or `fsGroup` in your values file.
+**Solution:** The Helm chart v1.8.0+ is already configured correctly for OpenShift. Just make sure you're NOT specifying `runAsUser` or `fsGroup` in your values file.
 
 If upgrading from an older version:
 
@@ -470,7 +470,7 @@ For convenience, here's the complete command in a single block:
 cat > openshift-values.yaml <<'YAML'
 image:
   repository: shwcloud/seawise-backup
-  tag: "v1.7.1"
+  tag: "v1.8.0"
   pullPolicy: IfNotPresent
 app:
   veleroNamespace: "openshift-adp"

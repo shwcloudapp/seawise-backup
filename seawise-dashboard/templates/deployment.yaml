@@ -43,10 +43,15 @@ spec:
         env:
         - name: RUNNING_IN_CONTAINER
           value: "1"
-        {{- if .Values.app.secretKey }}
         - name: FLASK_SECRET_KEY
-          value: {{ .Values.app.secretKey | quote }}
-        {{- end }}
+          valueFrom:
+            secretKeyRef:
+              name: {{ printf "%s-secret-key" (include "seawise-dashboard.fullname" .) }}
+              key: secret-key
+        {{- $tls := or (and .Values.route.enabled .Values.route.tls .Values.route.tls.enabled) (and .Values.ingress.enabled .Values.ingress.tls) }}
+        {{- $secure := ternary $tls .Values.app.secureCookies (eq (toString .Values.app.secureCookies) "auto") }}
+        - name: SESSION_COOKIE_SECURE
+          value: {{ ternary "true" "false" (eq (toString $secure) "true") | quote }}
         {{- with .Values.extraEnv }}
         {{- toYaml . | nindent 8 }}
         {{- end }}

@@ -10,7 +10,7 @@
 image:
   repository: shwcloud/seawise-backup
   pullPolicy: IfNotPresent
-  tag: "v1.7.1"
+  tag: "v1.8.0"
 
 imagePullSecrets: []
 
@@ -35,8 +35,13 @@ app:
 
   # Flask secret key for session encryption
   # IMPORTANT: Generate a secure key for production with: openssl rand -hex 32
-  # If empty, a random key will be generated (sessions won't persist across restarts)
+  # If empty, a random key is generated once on install and stored in a Secret
+  # (<release>-secret-key), so sessions persist across restarts and upgrades.
   secretKey: ""
+
+  # Mark the session cookie Secure (HTTPS only).
+  # "auto": on when the Route has TLS or the Ingress has a tls section.
+  secureCookies: auto
 
 # ============================================================================
 # SERVICE ACCOUNT
